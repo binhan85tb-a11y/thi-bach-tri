@@ -1,0 +1,17 @@
+name = "thi-bach-tri"
+main = "src/index.js"
+compatibility_date = "2025-05-01"
+
+[[durable_objects.bindings]]
+name = "ROOM"
+class_name = "QuizRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["QuizRoom"]
+
+[vars]
+# Các trang được phép gọi máy chủ này
+ALLOWED_ORIGINS = "https://thi.bachtri.net,https://bachtri.net,https://binhan85tb-a11y.github.io"
+# SHA-256 của mã giáo viên (để trống = không đòi mã). Mã thật chỉ cô giữ.
+KEY_HASH = "21619043f814aae7fd5780928926aa1d03975fa386da846ff0852c1d430d180b"
