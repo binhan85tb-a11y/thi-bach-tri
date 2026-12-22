@@ -2,6 +2,10 @@ name = "thi-bach-tri"
 main = "src/index.js"
 compatibility_date = "2025-05-01"
 
+# Phục vụ luôn giao diện trong docs/
+[assets]
+directory = "../docs"
+
 [[durable_objects.bindings]]
 name = "ROOM"
 class_name = "QuizRoom"

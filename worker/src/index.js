@@ -54,7 +54,7 @@ export function cleanQuiz(raw) {
     const q = {
       type, text,
       passage: str(r.passage, LIM.passage).trim(),
-      img: /^https:\/\//.test(r.img || '') ? str(r.img, LIM.img) : '',
+      img: /^(https:\/\/|de\/)/.test(r.img || '') ? str(r.img, LIM.img) : '',
       explain: str(r.explain, LIM.explain).trim(),
       time: r.time ? clamp(int(r.time, 0), 5, 600) : 0,
       mult: [0, 1, 2].includes(+r.mult) ? +r.mult : 1,
@@ -81,7 +81,8 @@ export function cleanQuiz(raw) {
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
-    const origin = req.headers.get('Origin') || '';
+    let origin = req.headers.get('Origin') || '';
+    if (origin === url.origin) origin = ''; // cùng địa chỉ với trang thì luôn cho phép
     const ch = corsH(origin, env);
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: ch });
     const room = (code) => env.ROOM.get(env.ROOM.idFromName(code));

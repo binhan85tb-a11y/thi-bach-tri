@@ -97,7 +97,7 @@ export function parseQuiz(text) {
       if (key === 'explain') { cur.explain = val; field = 'explain'; continue; }
       if (key === 'time') { const t = parseInt(val, 10); if (t >= 5 && t <= 600) cur.time = t; else warn(ln, 'Thời gian phải từ 5 đến 600 giây'); continue; }
       if (key === 'pts') { const t = String(val).replace(/[^\d]/g, ''); cur.mult = [0, 1, 2].includes(+t) ? +t : 1; if (t !== '' && ![0, 1, 2].includes(+t)) warn(ln, 'Điểm chỉ nhận 0, 1 hoặc 2 (nhân với 1000)'); continue; }
-      if (key === 'img') { if (/^https:\/\//.test(val.trim())) cur.img = val.trim(); else warn(ln, 'Ảnh phải là đường dẫn bắt đầu bằng https://'); continue; }
+      if (key === 'img') { if (/^(https:\/\/|de\/)/.test(val.trim())) cur.img = val.trim(); else warn(ln, 'Ảnh phải là đường dẫn bắt đầu bằng https://'); continue; }
       if (key === 'fixed') { cur.fixed = yes(val); continue; }
       if (key === 'title' || key === 'speed' || key === 'teams' || key === 'shuffle') { warn(ln, `"${key}" chỉ đặt ở đầu bộ đề, trước câu đầu tiên`); continue; }
     }
