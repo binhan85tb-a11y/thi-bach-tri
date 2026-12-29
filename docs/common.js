@@ -29,6 +29,7 @@ export function rich(text) {
       return esc(p);
     }
     return esc(p)
+      .replace(/https:\/\/[^\s]+\.mp3/g, '🎧 nghe file do cô phát')
       .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
       .replace(/__(.+?)__/g, '<u>$1</u>')
       .replace(/(^|[^*\w])\*(?!\s)([^*\n]+?)\*(?!\w)/g, '$1<i>$2</i>')

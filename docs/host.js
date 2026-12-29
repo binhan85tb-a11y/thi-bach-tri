@@ -1,5 +1,6 @@
 import { API, $, h, R, RS, LET, connect, timer, stopTimer, LS, clean } from './common.js';
 import { parseQuiz, toText, SAMPLE, AI_PROMPT } from './quizfmt.js';
+import { amThanh } from './nhac.js';
 
 const app = $('#app');
 const H = { conn: null, st: null, code: '', token: '', banner: null, full: false, qrFor: '', qrEl: null, cnt: null };
@@ -12,7 +13,7 @@ const pct = (n, d) => (d ? Math.round((100 * n) / d) : 0);
 
 // =============== màn hình soạn đề ===============
 async function viewSetup(msg = '') {
-  stopTimer(); setBanner(false);
+  stopTimer(); setBanner(false); amThanh(null);
   if (H.conn) { H.conn.close(); H.conn = null; }
   let keyReq = false, pingErr = '';
   try { keyReq = (await (await fetch(API + '/api/ping')).json()).keyRequired; } catch { pingErr = 'Chưa kết nối được máy chủ phòng thi (' + API + '). Cô kiểm tra mạng, hoặc báo em kiểm tra máy chủ.'; }
@@ -149,7 +150,7 @@ function top(st) {
 
 function render() {
   const st = H.st; H.cnt = null;
-  stopTimer();
+  stopTimer(); amThanh(st);
   if (st.phase === 'lobby') return viewLobby(st);
   if (st.phase === 'question') return viewQuestion(st);
   if (st.phase === 'reveal') return viewReveal(st);
